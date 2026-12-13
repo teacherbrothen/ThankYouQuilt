@@ -101,7 +101,7 @@
 
     textarea {
       resize: vertical;
-      min-height: 135px;
+      min-height: 155px;
       line-height: 1.4;
     }
 
@@ -244,14 +244,14 @@
       </p>
 
       <div class="field">
-        <label for="presetSelect">Quick Creative Idea (From Email Prompts)</label>
+        <label for="presetSelect">Quick Creative Idea</label>
         <select id="presetSelect">
-          <option value="acrostic" selected>1. Acrostic Poem ("BECCA")</option>
-          <option value="recipe">2. Teacher Recipe ("The Becca Blend")</option>
+          <option value="recipe" selected>1. Teacher Recipe ("The Becca Blend")</option>
+          <option value="acrostic">2. Acrostic Poem ("BECCA")</option>
           <option value="quoteLetter">3. Garden Quote + Staff Note</option>
           <option value="original">4. Original Staff Note</option>
         </select>
-        <div class="preset-hint">Loads a ready-made idea below—feel free to edit any line!</div>
+        <div class="preset-hint">Edit any text below to tweak lines live on the square.</div>
       </div>
 
       <div class="field">
@@ -272,14 +272,14 @@
 
       <div class="field">
         <label for="subheadline">Sub-Headline</label>
-        <input type="text" id="subheadline" value="GRADE 3 • FRESH ENERGY • NEW PERSPECTIVES" />
+        <input type="text" id="subheadline" value="RECIPE FOR AN AMAZING FUTURE TEACHER" />
       </div>
 
       <div class="field">
         <label for="noteMode">Message Layout Style</label>
         <select id="noteMode">
-          <option value="acrostic" selected>Acrostic Poem (Bold Initials)</option>
-          <option value="recipe">Recipe / List Card (Clean Left Align)</option>
+          <option value="recipe" selected>Recipe / List Card (Clean Left Align)</option>
+          <option value="acrostic">Acrostic Poem (Bold Initials)</option>
           <option value="printed">Centered Note / Quote</option>
           <option value="handwrite">Blank Lines (To Handwrite)</option>
         </select>
@@ -287,11 +287,15 @@
 
       <div class="field" id="messageField">
         <label for="messageText">Square Message (Supports Line Breaks)</label>
-        <textarea id="messageText">Bringing fresh energy and new perspectives every day,
-Exciting Grade 3 lessons—from The Gruffalo to soil and worms at play!
-Creative, thoughtful, and kind in everything you do,
-Curious young minds grow brighter just from learning with you.
-A lasting mark on our school—wishing you joy &amp; a bright future!</textarea>
+        <textarea id="messageText">INGREDIENTS:
+• 2 cups fresh energy &amp; technology know-how
+• 1 big scoop of addition &amp; subtraction smarts
+• 1 sturdy batch of building structures
+• A dash of The Gruffalo’s woodland magic
+• 1 bucket of rich soil &amp; a few friendly worms
+
+DIRECTIONS:
+Stir in new perspectives &amp; Grade 3 joy. You’re ready to become an amazing teacher—now go take a well-deserved break!</textarea>
       </div>
 
       <div class="field">
@@ -347,6 +351,22 @@ A lasting mark on our school—wishing you joy &amp; a bright future!</textarea>
     };
 
     const PRESETS = {
+      recipe: {
+        illustration: 'woodlandWorms',
+        headline: 'Thank You, Becca!',
+        subheadline: 'RECIPE FOR AN AMAZING FUTURE TEACHER',
+        noteMode: 'recipe',
+        message:
+          'INGREDIENTS:\n' +
+          '• 2 cups fresh energy & technology know-how\n' +
+          '• 1 big scoop of addition & subtraction smarts\n' +
+          '• 1 sturdy batch of building structures\n' +
+          '• A dash of The Gruffalo’s woodland magic\n' +
+          '• 1 bucket of rich soil & a few friendly worms\n\n' +
+          'DIRECTIONS:\n' +
+          'Stir in new perspectives & Grade 3 joy. You’re ready to become an amazing teacher—now go take a well-deserved break!',
+        fromText: 'With Gratitude, School & Staff  •  Winter 2026'
+      },
       acrostic: {
         illustration: 'woodlandWorms',
         headline: 'Thank You, Becca!',
@@ -358,22 +378,6 @@ A lasting mark on our school—wishing you joy &amp; a bright future!</textarea>
           'Creative, thoughtful, and kind in everything you do,\n' +
           'Curious young minds grow brighter just from learning with you.\n' +
           'A lasting mark on our school—wishing you joy & a bright future!',
-        fromText: 'With Gratitude, School & Staff  •  Winter 2026'
-      },
-      recipe: {
-        illustration: 'woodlandWorms',
-        headline: 'Recipe for a Great Teacher',
-        subheadline: 'THE BECCA BLEND  •  GRADE 3 EDITION',
-        noteMode: 'recipe',
-        message:
-          'INGREDIENTS:\n' +
-          '• 2 cups of fresh energy & bright ideas\n' +
-          '• 1 generous handful of Grade 3 curiosity\n' +
-          '• A dash of The Gruffalo’s woodland magic\n' +
-          '• 1 bucket of rich soil & a few friendly worms\n' +
-          '• Endless warmth, patience, and dedication\n' +
-          'DIRECTIONS:\n' +
-          'Mix with laughter, sprinkle in new perspectives, and watch young minds grow. Enjoy a wonderful winter break!',
         fromText: 'With Gratitude, School & Staff  •  Winter 2026'
       },
       quoteLetter: {
@@ -493,7 +497,6 @@ A lasting mark on our school—wishing you joy &amp; a bright future!</textarea>
       ctx.translate(bx, by);
       ctx.scale(scale, scale);
 
-      // Red Cover
       ctx.beginPath();
       ctx.moveTo(-165, 0);
       ctx.lineTo(-154, 77);
@@ -507,7 +510,6 @@ A lasting mark on our school—wishing you joy &amp; a bright future!</textarea>
       ctx.strokeStyle = COLORS.dark;
       ctx.stroke();
 
-      // Left White Page
       ctx.beginPath();
       ctx.moveTo(0, 9);
       ctx.quadraticCurveTo(-70, -17, -146, -3);
@@ -520,7 +522,6 @@ A lasting mark on our school—wishing you joy &amp; a bright future!</textarea>
       ctx.strokeStyle = COLORS.dark;
       ctx.stroke();
 
-      // Right White Page
       ctx.beginPath();
       ctx.moveTo(0, 9);
       ctx.quadraticCurveTo(70, -17, 146, -3);
@@ -531,7 +532,6 @@ A lasting mark on our school—wishing you joy &amp; a bright future!</textarea>
       ctx.fill();
       ctx.stroke();
 
-      // Subtle printed lines on pages
       ctx.strokeStyle = '#CFCAC0';
       ctx.lineWidth = 3 / scale;
       for (let i = 0; i < 3; i++) {
@@ -547,7 +547,6 @@ A lasting mark on our school—wishing you joy &amp; a bright future!</textarea>
         ctx.stroke();
       }
 
-      // Gold bookmark ribbon
       ctx.beginPath();
       ctx.moveTo(-7, 73);
       ctx.lineTo(-7, 105);
@@ -566,13 +565,12 @@ A lasting mark on our school—wishing you joy &amp; a bright future!</textarea>
 
     function drawFriendlyWorm(baseX, baseY, dir, hasSantaHat) {
       ctx.save();
-      // Segments rising out of the soil in a gentle S-curve
       const pts = [
         { x: baseX, y: baseY, r: 12 },
         { x: baseX - dir * 5, y: baseY - 12, r: 12.5 },
         { x: baseX - dir * 7, y: baseY - 25, r: 13 },
         { x: baseX - dir * 2, y: baseY - 38, r: 13.5 },
-        { x: baseX + dir * 5, y: baseY - 51, r: 15.5 } // Head
+        { x: baseX + dir * 5, y: baseY - 51, r: 15.5 }
       ];
 
       pts.forEach((p, idx) => {
@@ -584,7 +582,6 @@ A lasting mark on our school—wishing you joy &amp; a bright future!</textarea>
         ctx.strokeStyle = COLORS.dark;
         ctx.stroke();
 
-        // Subtle segment shadow arc on body
         if (idx > 0 && idx < pts.length - 1) {
           ctx.beginPath();
           ctx.arc(p.x, p.y + 3, p.r * 0.65, 0.25, Math.PI - 0.25);
@@ -596,23 +593,18 @@ A lasting mark on our school—wishing you joy &amp; a bright future!</textarea>
 
       const head = pts[pts.length - 1];
 
-      // Cute eyes
-      const eyeOffset1 = dir * 3;
-      const eyeOffset2 = dir * 9;
-      [eyeOffset1, eyeOffset2].forEach((ox) => {
+      [dir * 3, dir * 9].forEach((ox) => {
         ctx.beginPath();
         ctx.arc(head.x + ox, head.y - 3, 2.7, 0, Math.PI * 2);
         ctx.fillStyle = COLORS.dark;
         ctx.fill();
       });
 
-      // Rosy cheek
       ctx.beginPath();
       ctx.arc(head.x - dir * 4, head.y + 3, 3.3, 0, Math.PI * 2);
       ctx.fillStyle = COLORS.pink;
       ctx.fill();
 
-      // Happy smile
       ctx.beginPath();
       ctx.arc(head.x + dir * 5, head.y + 3, 4.5, 0.15 * Math.PI, 0.85 * Math.PI);
       ctx.lineWidth = 2.2;
@@ -620,13 +612,11 @@ A lasting mark on our school—wishing you joy &amp; a bright future!</textarea>
       ctx.strokeStyle = COLORS.dark;
       ctx.stroke();
 
-      // Optional tiny festive Santa hat
       if (hasSantaHat) {
         ctx.save();
         ctx.translate(head.x - dir * 1, head.y - 13);
         ctx.rotate(dir * -0.18);
 
-        // Red cone
         ctx.beginPath();
         ctx.moveTo(-13, 0);
         ctx.quadraticCurveTo(-4, -24, 8, -28);
@@ -638,7 +628,6 @@ A lasting mark on our school—wishing you joy &amp; a bright future!</textarea>
         ctx.strokeStyle = COLORS.dark;
         ctx.stroke();
 
-        // White pom-pom
         ctx.beginPath();
         ctx.arc(9, -29, 5.5, 0, Math.PI * 2);
         ctx.fillStyle = COLORS.white;
@@ -646,7 +635,6 @@ A lasting mark on our school—wishing you joy &amp; a bright future!</textarea>
         ctx.lineWidth = 2.5;
         ctx.stroke();
 
-        // White fluffy brim
         ctx.beginPath();
         ctx.roundRect(-15, -4, 30, 9, 4.5);
         ctx.fillStyle = COLORS.white;
@@ -662,12 +650,10 @@ A lasting mark on our school—wishing you joy &amp; a bright future!</textarea>
     function drawWoodlandWorms(cx, cy) {
       ctx.save();
 
-      // Flanking & center woodland pines
       drawPineTree(cx - 88, cy - 68, 0.8, COLORS.greenLight);
       drawPineTree(cx + 88, cy - 68, 0.8, COLORS.greenLight);
       drawPineTree(cx, cy - 105, 0.96, COLORS.green);
 
-      // Festive berries on trees
       const dots = [
         [cx - 18, cy - 30, COLORS.red],
         [cx + 22, cy - 10, COLORS.pink],
@@ -684,15 +670,13 @@ A lasting mark on our school—wishing you joy &amp; a bright future!</textarea>
         ctx.stroke();
       });
 
-      // Glowing star above center tree & side sparkles
       drawFourPointStar(cx, cy - 134, 26, 9, COLORS.gold);
       drawFourPointStar(cx - 185, cy - 68, 18, 6, COLORS.pink);
       drawFourPointStar(cx + 185, cy - 64, 20, 7, COLORS.gold);
 
-      // Open Storybook (Gruffalo nod)
       drawOpenBook(cx, cy + 20, 0.82);
 
-      // Cute green seedling sprouting out of the soil on the right
+      // Little green sprout growing from soil
       ctx.save();
       ctx.beginPath();
       ctx.moveTo(cx + 125, cy + 92);
@@ -702,7 +686,6 @@ A lasting mark on our school—wishing you joy &amp; a bright future!</textarea>
       ctx.strokeStyle = COLORS.sprout;
       ctx.stroke();
 
-      // Left leaf
       ctx.beginPath();
       ctx.ellipse(cx + 115, cy + 61, 13, 7, -0.45, 0, Math.PI * 2);
       ctx.fillStyle = COLORS.sprout;
@@ -711,7 +694,6 @@ A lasting mark on our school—wishing you joy &amp; a bright future!</textarea>
       ctx.strokeStyle = COLORS.dark;
       ctx.stroke();
 
-      // Right leaf
       ctx.beginPath();
       ctx.ellipse(cx + 139, cy + 56, 13, 7, 0.4, 0, Math.PI * 2);
       ctx.fillStyle = COLORS.greenLight;
@@ -719,11 +701,9 @@ A lasting mark on our school—wishing you joy &amp; a bright future!</textarea>
       ctx.stroke();
       ctx.restore();
 
-      // Two smiling earthworms emerging from soil on left & right
-      drawFriendlyWorm(cx - 165, cy + 106, 1, true);   // Left worm with Santa hat
-      drawFriendlyWorm(cx + 172, cy + 108, -1, false); // Right worm looking at sprout/book
+      drawFriendlyWorm(cx - 165, cy + 106, 1, true);
+      drawFriendlyWorm(cx + 172, cy + 108, -1, false);
 
-      // Rich Soil Mound at base
       ctx.beginPath();
       ctx.moveTo(cx - 215, cy + 122);
       ctx.quadraticCurveTo(cx - 120, cy + 84, cx, cy + 88);
@@ -736,7 +716,6 @@ A lasting mark on our school—wishing you joy &amp; a bright future!</textarea>
       ctx.strokeStyle = COLORS.dark;
       ctx.stroke();
 
-      // Soil texture pebbles/specks
       const specks = [
         [cx - 140, cy + 113, 5, COLORS.soilSpeck],
         [cx - 88, cy + 104, 4, COLORS.soilDark],
@@ -999,7 +978,6 @@ A lasting mark on our school—wishing you joy &amp; a bright future!</textarea>
       ctx.restore();
     }
 
-    // Preserves explicit line breaks (\n) while wrapping long paragraphs
     function getWrappedLines(text, maxWidth) {
       const paragraphs = text.split(/\r?\n/);
       const lines = [];
@@ -1037,7 +1015,7 @@ A lasting mark on our school—wishing you joy &amp; a bright future!</textarea>
       const boxTop = 785;
       const boxHeight = 535;
       let fontSize = 37;
-      let lineHeight = 54;
+      let lineHeight = Math.round(fontSize * 1.44);
       let paraGap = 14;
       let lines = [];
 
@@ -1058,25 +1036,19 @@ A lasting mark on our school—wishing you joy &amp; a bright future!</textarea>
       let totalH = layoutFits();
       while (totalH > boxHeight && fontSize > 24) {
         fontSize -= 2;
-        lineHeight -= 3;
+        lineHeight = Math.round(fontSize * 1.44);
         paraGap = Math.max(6, paraGap - 1);
         totalH = layoutFits();
       }
 
-      // Measure widest rendered line so the left-aligned block sits centered
       let maxLineW = 0;
       const initialW = fontSize * 1.15;
       lines.forEach((l) => {
         if (l.isBlank) return;
         ctx.font = `700 ${fontSize}px "Nunito", system-ui, sans-serif`;
-        if (l.isParaStart) {
-          const rest = l.text.slice(1);
-          const w = initialW + ctx.measureText(rest).width;
-          if (w > maxLineW) maxLineW = w;
-        } else {
-          const w = initialW + ctx.measureText(l.text).width;
-          if (w > maxLineW) maxLineW = w;
-        }
+        const rest = l.isParaStart ? l.text.slice(1) : l.text;
+        const w = initialW + ctx.measureText(rest).width;
+        if (w > maxLineW) maxLineW = w;
       });
 
       const leftX = cx - Math.min(maxLineW, maxWidth) / 2;
@@ -1123,11 +1095,11 @@ A lasting mark on our school—wishing you joy &amp; a bright future!</textarea>
     }
 
     function drawRecipeBlock(msg, cx) {
-      const maxWidth = 1200;
-      const boxTop = 780;
-      const boxHeight = 545;
-      let fontSize = 36;
-      let lineHeight = 51;
+      const maxWidth = 1190;
+      const boxTop = 782;
+      const boxHeight = 540;
+      let fontSize = 35;
+      let lineHeight = Math.round(fontSize * 1.42);
       let lines = [];
 
       function calc() {
@@ -1135,15 +1107,15 @@ A lasting mark on our school—wishing you joy &amp; a bright future!</textarea>
         lines = getWrappedLines(msg, maxWidth);
         let h = 0;
         lines.forEach((l) => {
-          h += l.isBlank ? lineHeight * 0.5 : lineHeight;
+          h += l.isBlank ? lineHeight * 0.45 : lineHeight;
         });
         return h;
       }
 
       let totalH = calc();
       while (totalH > boxHeight && fontSize > 23) {
-        fontSize -= 2;
-        lineHeight -= 3;
+        fontSize -= 1;
+        lineHeight = Math.round(fontSize * 1.42);
         totalH = calc();
       }
 
@@ -1167,7 +1139,7 @@ A lasting mark on our school—wishing you joy &amp; a bright future!</textarea>
 
       lines.forEach((l) => {
         if (l.isBlank) {
-          y += lineHeight * 0.5;
+          y += lineHeight * 0.45;
           return;
         }
         const isHeader = /^[A-Z0-9\s’'"-]+:$/.test(l.text);
@@ -1194,7 +1166,6 @@ A lasting mark on our school—wishing you joy &amp; a bright future!</textarea>
       ctx.fillStyle = COLORS.white;
       ctx.fillRect(0, 0, W, H);
 
-      // Faint outer cut line (5.5" x 5.5" edge)
       if (inputs.showCutLine.checked) {
         ctx.save();
         ctx.strokeStyle = COLORS.cutLine;
@@ -1204,15 +1175,12 @@ A lasting mark on our school—wishing you joy &amp; a bright future!</textarea>
         ctx.restore();
       }
 
-      // Inner warm cream quilt patch
       const pad = 62;
       ctx.fillStyle = COLORS.cream;
       ctx.fillRect(pad, pad, W - pad * 2, H - pad * 2);
 
-      // Quilt Corner Triangles
       drawQuiltCorners();
 
-      // Main Quilt Borders
       ctx.save();
       ctx.strokeStyle = COLORS.dark;
       ctx.lineWidth = 6;
@@ -1225,7 +1193,6 @@ A lasting mark on our school—wishing you joy &amp; a bright future!</textarea>
       ctx.strokeRect(stitchPad, stitchPad, W - stitchPad * 2, H - stitchPad * 2);
       ctx.restore();
 
-      // Subtle side sparkle stars
       drawFourPointStar(235, 315, 22, 7, COLORS.gold);
       drawFourPointStar(W - 235, 315, 22, 7, COLORS.gold);
 
@@ -1306,10 +1273,10 @@ A lasting mark on our school—wishing you joy &amp; a bright future!</textarea>
       const mode = inputs.noteMode.value;
       const msg = inputs.messageText.value.trim();
 
-      if (mode === 'acrostic') {
-        drawAcrosticBlock(msg, cx);
-      } else if (mode === 'recipe') {
+      if (mode === 'recipe') {
         drawRecipeBlock(msg, cx);
+      } else if (mode === 'acrostic') {
+        drawAcrosticBlock(msg, cx);
       } else if (mode === 'printed') {
         ctx.save();
         ctx.textAlign = 'center';
@@ -1317,7 +1284,7 @@ A lasting mark on our school—wishing you joy &amp; a bright future!</textarea>
         ctx.fillStyle = COLORS.muted;
 
         let msgFontSize = 38;
-        let lineHeight = 54;
+        let lineHeight = Math.round(msgFontSize * 1.42);
         ctx.font = `700 ${msgFontSize}px "Nunito", system-ui, sans-serif`;
         let lines = getWrappedLines(msg, 1180);
 
@@ -1326,7 +1293,7 @@ A lasting mark on our school—wishing you joy &amp; a bright future!</textarea>
 
         while (calcHeight() > 515 && msgFontSize > 25) {
           msgFontSize -= 2;
-          lineHeight -= 3;
+          lineHeight = Math.round(msgFontSize * 1.42);
           ctx.font = `700 ${msgFontSize}px "Nunito", system-ui, sans-serif`;
           lines = getWrappedLines(msg, 1180);
         }
