@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>School & Staff Quilt Square — For Becca</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;1,9..144,600&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f1ea;
+      --card: #ffffff;
+      --green: #1f5e3b;
+      --red: #a8242b;
+      --gold: #d49b35;
+      --text: #1e2421;
+      --muted: #5b635e;
+      --border: #dcd6ca;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .layout {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.35rem;
+      color: var(--green);
+    }
+
+    .subtitle {
+      margin: 0 0 18px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.85rem;
+      margin-bottom: 5px;
+      color: var(--text);
+    }
+
+    input[type="text"],
+    textarea,
+    select {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--text);
+      background: #fff;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--green);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 105px;
+      line-height: 1.4;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 12px 0 18px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .checkbox-row input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--green);
+    }
+
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 10px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.98rem;
+      cursor: pointer;
+      transition: transform 0.08s ease, opacity 0.15s ease;
+    }
+
+    button:active {
+      transform: scale(0.99);
+    }
+
+    .btn-download {
+      background: var(--green);
+      color: #fff;
+    }
+
+    .btn-download:hover {
+      opacity: 0.92;
+    }
+
+    .btn-print {
+      background: #ece8df;
+      color: var(--text);
+    }
+
+    .btn-print:hover {
+      background: #e2ddd2;
+    }
+
+    .preview-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .canvas-frame {
+      background: #fff;
+      padding: 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+      max-width: 540px;
+      width: 100%;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 4px;
+    }
+
+    .size-note {
+      margin-top: 12px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* Clean 5.5" x 5.5" print layout if user clicks Print Directly */
+    @media print {
+      body {
+        margin: 0;
+        padding: 0;
+        background: #fff;
+      }
+      .panel.controls,
+      .size-note {
+        display: none !important;
+      }
+      .layout {
+        display: block;
+      }
+      .panel.preview-wrap {
+        border: none;
+        box-shadow: none;
+        padding: 0;
+      }
+      .canvas-frame {
+        border: none;
+        box-shadow: none;
+        padding: 0;
+        margin: 0 auto;
+        width: 5.5in;
+        height: 5.5in;
+        max-width: none;
+      }
+      canvas {
+        width: 5.5in !important;
+        height: 5.5in !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="layout">
+    <!-- Controls -->
+    <div class="panel controls">
+      <h1>Quilt Square Maker</h1>
+      <p class="subtitle">
+        Designed at <strong>5.5" × 5.5"</strong> (300 DPI) to match your holiday lights border and fit neatly inside the 8" × 8" paper.
+      </p>
+
+      <div class="field">
+        <label for="illustrationType">Seasonal Illustration</label>
+        <select id="illustrationType">
+          <option value="storybook" selected>Storybook Woodland (Gruffalo Nod)</option>
+          <option value="wreath">Festive Evergreen Wreath &amp; Bow</option>
+          <option value="snowglobe">Cozy Winter Snow Globe</option>
+          <option value="gift">Holiday Gift Box &amp; Stars</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="headline">Main Greeting</label>
+        <input type="text" id="headline" value="Thank You, Becca!" />
+      </div>
+
+      <div class="field">
+        <label for="subheadline">Sub-Headline</label>
+        <input type="text" id="subheadline" value="FRESH ENERGY • NEW PERSPECTIVES" />
+      </div>
+
+      <div class="field">
+        <label for="noteMode">Message Style</label>
+        <select id="noteMode">
+          <option value="printed">Printed Staff Note</option>
+          <option value="handwrite">Blank Lines (To Handwrite)</option>
+        </select>
+      </div>
+
+      <div class="field" id="messageField">
+        <label for="messageText">Staff Message</label>
+        <textarea id="messageText">Thank you for bringing fresh energy, thoughtful ideas, and new perspectives to our school and Grade 3! From memorable lessons like The Gruffalo to your everyday dedication, you’ve made a lasting mark. Wishing you a joyful winter break and a bright teaching future!</textarea>
+      </div>
+
+      <div class="field">
+        <label for="fromText">Bottom Signature</label>
+        <input type="text" id="fromText" value="With Gratitude, School & Staff  •  Winter 2026" />
+      </div>
+
+      <label class="checkbox-row">
+        <input type="checkbox" id="showCutLine" checked />
+        Show faint outer cut line (5.5" × 5.5")
+      </label>
+
+      <div class="actions">
+        <button class="btn-download" id="downloadBtn">Download PNG (Print Ready)</button>
+        <button class="btn-print" id="printBtn">Print Directly (5.5" × 5.5")</button>
+      </div>
+    </div>
+
+    <!-- Live Preview -->
+    <div class="panel preview-wrap">
+      <div class="canvas-frame">
+        <canvas id="quiltCanvas" width="1650" height="1650"></canvas>
+      </div>
+      <div class="size-note">
+        Export Size: <strong>1650 × 1650 px</strong> (prints cleanly at <strong>5.5" × 5.5"</strong> on regular paper to cut &amp; glue inside your border).
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('quiltCanvas');
+    const ctx = canvas.getContext('2d');
+
+    const COLORS = {
+      white: '#FFFFFF',
+      cream: '#FCFBF8',
+      dark: '#1E2421',
+      green: '#1F5E3B',
+      greenLight: '#2E7D51',
+      red: '#A8242B',
+      pink: '#C85A66',
+      gold: '#D49B35',
+      goldLight: '#ECC774',
+      sky: '#EAF3F7',
+      muted: '#3E4742',
+      cutLine: '#D6D2C9'
+    };
+
+    const inputs = {
+      illustrationType: document.getElementById('illustrationType'),
+      headline: document.getElementById('headline'),
+      subheadline: document.getElementById('subheadline'),
+      noteMode: document.getElementById('noteMode'),
+      messageText: document.getElementById('messageText'),
+      fromText: document.getElementById('fromText'),
+      showCutLine: document.getElementById('showCutLine'),
+      messageField: document.getElementById('messageField')
+    };
+
+    function drawFourPointStar(cx, cy, outerR, innerR, color) {
+      ctx.save();
+      ctx.beginPath();
+      for (let i = 0; i < 8; i++) {
+        const angle = (i * Math.PI) / 4 - Math.PI / 2;
+        const r = i % 2 === 0 ? outerR : innerR;
+        const x = cx + Math.cos(angle) * r;
+        const y = cy + Math.sin(angle) * r;
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.closePath();
+      ctx.fillStyle = color;
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawQuiltCorners() {
+      const size = 1650;
+      const pad = 62;
+      const leg = 175;
+
+      const corners = [
+        { pts: [[pad, pad], [pad + leg, pad], [pad, pad + leg]], color: COLORS.green, accent: COLORS.pink },
+        { pts: [[size - pad, pad], [size - pad - leg, pad], [size - pad, pad + leg]], color: COLORS.red, accent: COLORS.gold },
+        { pts: [[size - pad, size - pad], [size - pad - leg, size - pad], [size - pad, size - pad - leg]], color: COLORS.green, accent: COLORS.gold },
+        { pts: [[pad, size - pad], [pad + leg, size - pad], [pad, size - pad - leg]], color: COLORS.red, accent: COLORS.pink }
+      ];
+
+      corners.forEach((c) => {
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(c.pts[0][0], c.pts[0][1]);
+        ctx.lineTo(c.pts[1][0], c.pts[1][1]);
+        ctx.lineTo(c.pts[2][0], c.pts[2][1]);
+        ctx.closePath();
+        ctx.fillStyle = c.color;
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.moveTo(c.pts[0][0], c.pts[0][1]);
+        ctx.lineTo((c.pts[0][0] + c.pts[1][0]) / 2, (c.pts[0][1] + c.pts[1][1]) / 2);
+        ctx.lineTo((c.pts[0][0] + c.pts[2][0]) / 2, (c.pts[0][1] + c.pts[2][1]) / 2);
+        ctx.closePath();
+        ctx.fillStyle = c.accent;
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.moveTo(c.pts[1][0], c.pts[1][1]);
+        ctx.lineTo(c.pts[2][0], c.pts[2][1]);
+        ctx.strokeStyle = COLORS.white;
+        ctx.lineWidth = 5;
+        ctx.setLineDash([12, 10]);
+        ctx.stroke();
+        ctx.restore();
+      });
+    }
+
+    function drawStorybookWoodland(cx, cy) {
+      ctx.save();
+
+      // Helper for layered pine tree
+      function drawPine(tx, topY, scale, fillCol) {
+        const tiers = [
+          { y: topY, h: 52 * scale, w: 42 * scale },
+          { y: topY + 34 * scale, h: 58 * scale, w: 58 * scale },
+          { y: topY + 72 * scale, h: 64 * scale, w: 72 * scale }
+        ];
+        tiers.forEach((t) => {
+          ctx.beginPath();
+          ctx.moveTo(tx, t.y);
+          ctx.lineTo(tx - t.w, t.y + t.h);
+          ctx.lineTo(tx + t.w, t.y + t.h);
+          ctx.closePath();
+          ctx.fillStyle = fillCol;
+          ctx.fill();
+          ctx.lineWidth = 4;
+          ctx.lineJoin = 'round';
+          ctx.strokeStyle = COLORS.dark;
+          ctx.stroke();
+        });
+      }
+
+      // Flanking trees behind book
+      drawPine(cx - 78, cy - 55, 0.85, COLORS.greenLight);
+      drawPine(cx + 78, cy - 55, 0.85, COLORS.greenLight);
+
+      // Center tall tree
+      drawPine(cx, cy - 95, 1.05, COLORS.green);
+
+      // Little festive berries/ornaments on the trees
+      const dots = [
+        [cx - 18, cy - 18, COLORS.red],
+        [cx + 22, cy + 5, COLORS.pink],
+        [cx - 82, cy - 2, COLORS.gold],
+        [cx + 80, cy + 8, COLORS.red],
+        [cx - 28, cy + 28, COLORS.gold]
+      ];
+      dots.forEach(([dx, dy, col]) => {
+        ctx.beginPath();
+        ctx.arc(dx, dy, 7, 0, Math.PI * 2);
+        ctx.fillStyle = col;
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = COLORS.dark;
+        ctx.stroke();
+      });
+
+      // Glowing star above the center tree
+      drawFourPointStar(cx, cy - 125, 28, 9, COLORS.gold);
+
+      // Surrounding woodland sparkles
+      drawFourPointStar(cx - 145, cy - 75, 18, 6, COLORS.pink);
+      drawFourPointStar(cx + 145, cy - 70, 20, 7, COLORS.gold);
+
+      // Open Storybook Cover (Red)
+      ctx.beginPath();
+      ctx.moveTo(cx - 165, cy + 45);
+      ctx.lineTo(cx - 154, cy + 122);
+      ctx.quadraticCurveTo(cx - 75, cy + 114, cx, cy + 132);
+      ctx.quadraticCurveTo(cx + 75, cy + 114, cx + 154, cy + 122);
+      ctx.lineTo(cx + 165, cy + 45);
+      ctx.closePath();
+      ctx.fillStyle = COLORS.red;
+      ctx.fill();
+      ctx.lineWidth = 4.5;
+      ctx.strokeStyle = COLORS.dark;
+      ctx.stroke();
+
+      // Left White Page
+      ctx.beginPath();
+      ctx.moveTo(cx, cy + 54);
+      ctx.quadraticCurveTo(cx - 70, cy + 28, cx - 146, cy + 42);
+      ctx.lineTo(cx - 138, cy + 110);
+      ctx.quadraticCurveTo(cx - 68, cy + 98, cx, cy + 120);
+      ctx.closePath();
+      ctx.fillStyle = COLORS.white;
+      ctx.fill();
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = COLORS.dark;
+      ctx.stroke();
+
+      // Right White Page
+      ctx.beginPath();
+      ctx.moveTo(cx, cy + 54);
+      ctx.quadraticCurveTo(cx + 70, cy + 28, cx + 146, cy + 42);
+      ctx.lineTo(cx + 138, cy + 110);
+      ctx.quadraticCurveTo(cx + 68, cy + 98, cx, cy + 120);
+      ctx.closePath();
+      ctx.fillStyle = COLORS.white;
+      ctx.fill();
+      ctx.stroke();
+
+      // Subtle printed lines on pages
+      ctx.strokeStyle = '#CFCAC0';
+      ctx.lineWidth = 3;
+      for (let i = 0; i < 3; i++) {
+        const offset = 20 + i * 18;
+        ctx.beginPath();
+        ctx.moveTo(cx - 118, cy + 44 + offset);
+        ctx.quadraticCurveTo(cx - 65, cy + 36 + offset, cx - 22, cy + 52 + offset);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(cx + 22, cy + 52 + offset);
+        ctx.quadraticCurveTo(cx + 65, cy + 36 + offset, cx + 118, cy + 44 + offset);
+        ctx.stroke();
+      }
+
+      // Gold bookmark ribbon peeking from center spine
+      ctx.beginPath();
+      ctx.moveTo(cx - 7, cy + 118);
+      ctx.lineTo(cx - 7, cy + 150);
+      ctx.lineTo(cx, cy + 141);
+      ctx.lineTo(cx + 7, cy + 150);
+      ctx.lineTo(cx + 7, cy + 118);
+      ctx.closePath();
+      ctx.fillStyle = COLORS.gold;
+      ctx.fill();
+      ctx.lineWidth = 2.5;
+      ctx.strokeStyle = COLORS.dark;
+      ctx.stroke();
+
+      ctx.restore();
+    }
+
+    function drawWreath(cx, cy) {
+      ctx.save();
+      const radius = 112;
+      const leaves = 18;
+
+      for (let i = 0; i < leaves; i++) {
+        const angle = (i / leaves) * Math.PI * 2;
+        const lx = cx + Math.cos(angle) * radius;
+        const ly = cy + Math.sin(angle) * radius;
+
+        ctx.save();
+        ctx.translate(lx, ly);
+        ctx.rotate(angle + Math.PI / 2);
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 34, 22, 0, 0, Math.PI * 2);
+        ctx.fillStyle = i % 2 === 0 ? COLORS.green : COLORS.greenLight;
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = COLORS.dark;
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      for (let i = 0; i < 9; i++) {
+        const angle = (i / 9) * Math.PI * 2 + 0.2;
+        const bx = cx + Math.cos(angle) * (radius - 4);
+        const by = cy + Math.sin(angle) * (radius - 4);
+        ctx.beginPath();
+        ctx.arc(bx, by, 10, 0, Math.PI * 2);
+        ctx.fillStyle = i % 2 === 0 ? COLORS.red : COLORS.pink;
+        ctx.fill();
+        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = COLORS.dark;
+        ctx.stroke();
+      }
+
+      drawFourPointStar(cx, cy, 48, 16, COLORS.gold);
+      drawFourPointStar(cx, cy, 24, 8, COLORS.goldLight);
+
+      const bowY = cy + radius + 8;
+      ctx.beginPath();
+      ctx.moveTo(cx - 10, bowY);
+      ctx.lineTo(cx - 46, bowY + 62);
+      ctx.lineTo(cx - 18, bowY + 48);
+      ctx.lineTo(cx, bowY + 10);
+      ctx.closePath();
+      ctx.fillStyle = COLORS.red;
+      ctx.fill();
+      ctx.lineWidth = 3.5;
+      ctx.strokeStyle = COLORS.dark;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(cx + 10, bowY);
+      ctx.lineTo(cx + 46, bowY + 62);
+      ctx.lineTo(cx + 18, bowY + 48);
+      ctx.lineTo(cx, bowY + 10);
+      ctx.closePath();
+      ctx.fillStyle = COLORS.red;
+      ctx.fill();
+      ctx.stroke();
+
+      [-1, 1].forEach((dir) => {
+        ctx.beginPath();
+        ctx.ellipse(cx + dir * 34, bowY - 4, 34, 22, dir * -0.25, 0, Math.PI * 2);
+        ctx.fillStyle = COLORS.red;
+        ctx.fill();
+        ctx.stroke();
+      });
+
+      ctx.beginPath();
+      ctx.arc(cx, bowY - 2, 15, 0, Math.PI * 2);
+      ctx.fillStyle = COLORS.pink;
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.restore();
+    }
+
+    function drawSnowGlobe(cx, cy) {
+      ctx.save();
+      const r = 128;
+
+      ctx.beginPath();
+      ctx.arc(cx, cy - 10, r, 0, Math.PI * 2);
+      ctx.fillStyle = COLORS.sky;
+      ctx.fill();
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy - 10, r, 0, Math.PI * 2);
+      ctx.clip();
+
+      ctx.beginPath();
+      ctx.ellipse(cx, cy + 95, r + 15, 58, 0, 0, Math.PI * 2);
+      ctx.fillStyle = COLORS.white;
+      ctx.fill();
+
+      function miniTree(tx, ty, scale, col) {
+        ctx.beginPath();
+        ctx.moveTo(tx, ty - 65 * scale);
+        ctx.lineTo(tx - 35 * scale, ty);
+        ctx.lineTo(tx + 35 * scale, ty);
+        ctx.closePath();
+        ctx.fillStyle = col;
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.moveTo(tx, ty - 95 * scale);
+        ctx.lineTo(tx - 26 * scale, ty - 42 * scale);
+        ctx.lineTo(tx + 26 * scale, ty - 42 * scale);
+        ctx.closePath();
+        ctx.fill();
+      }
+      miniTree(cx - 42, cy + 62, 0.85, COLORS.greenLight);
+      miniTree(cx + 38, cy + 66, 1.0, COLORS.green);
+
+      const flakes = [
+        [cx - 65, cy - 55, 6], [cx + 55, cy - 62, 7], [cx - 25, cy - 82, 5],
+        [cx + 15, cy - 38, 6], [cx - 82, cy + 5, 5], [cx + 78, cy - 5, 6],
+        [cx - 8, cy + 12, 4]
+      ];
+      flakes.forEach(([fx, fy, fr]) => {
+        ctx.beginPath();
+        ctx.arc(fx, fy, fr, 0, Math.PI * 2);
+        ctx.fillStyle = COLORS.white;
+        ctx.fill();
+      });
+
+      drawFourPointStar(cx + 38, cy - 42, 18, 6, COLORS.gold);
+      ctx.restore();
+
+      ctx.beginPath();
+      ctx.arc(cx, cy - 10, r, 0, Math.PI * 2);
+      ctx.lineWidth = 5;
+      ctx.strokeStyle = COLORS.dark;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(cx, cy - 10, r - 20, Math.PI * 1.15, Math.PI * 1.42);
+      ctx.lineWidth = 7;
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = COLORS.white;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(cx - 85, cy + 92);
+      ctx.lineTo(cx + 85, cy + 92);
+      ctx.lineTo(cx + 102, cy + 145);
+      ctx.lineTo(cx - 102, cy + 145);
+      ctx.closePath();
+      ctx.fillStyle = COLORS.red;
+      ctx.fill();
+      ctx.lineWidth = 5;
+      ctx.strokeStyle = COLORS.dark;
+      ctx.stroke();
+
+      ctx.fillStyle = COLORS.gold;
+      ctx.fillRect(cx - 88, cy + 108, 176, 14);
+
+      ctx.restore();
+    }
+
+    function drawGift(cx, cy) {
+      ctx.save();
+      const boxW = 200;
+      const boxH = 165;
+      const bx = cx - boxW / 2;
+      const by = cy - 40;
+
+      ctx.fillStyle = COLORS.red;
+      ctx.fillRect(bx, by, boxW, boxH);
+      ctx.lineWidth = 5;
+      ctx.strokeStyle = COLORS.dark;
+      ctx.strokeRect(bx, by, boxW, boxH);
+
+      ctx.fillStyle = COLORS.gold;
+      ctx.fillRect(cx - 20, by, 40, boxH);
+      ctx.strokeRect(cx - 20, by, 40, boxH);
+
+      const lidW = 224;
+      const lidH = 44;
+      ctx.fillStyle = COLORS.pink;
+      ctx.fillRect(cx - lidW / 2, by - lidH + 4, lidW, lidH);
+      ctx.strokeRect(cx - lidW / 2, by - lidH + 4, lidW, lidH);
+
+      ctx.fillStyle = COLORS.gold;
+      ctx.fillRect(cx - 20, by - lidH + 4, 40, lidH);
+      ctx.strokeRect(cx - 20, by - lidH + 4, 40, lidH);
+
+      const bowY = by - lidH - 10;
+      [-1, 1].forEach((dir) => {
+        ctx.beginPath();
+        ctx.ellipse(cx + dir * 36, bowY, 38, 22, dir * 0.35, 0, Math.PI * 2);
+        ctx.fillStyle = COLORS.gold;
+        ctx.fill();
+        ctx.stroke();
+      });
+
+      ctx.beginPath();
+      ctx.arc(cx, bowY + 6, 16, 0, Math.PI * 2);
+      ctx.fillStyle = COLORS.goldLight;
+      ctx.fill();
+      ctx.stroke();
+
+      drawFourPointStar(cx - 155, cy - 55, 24, 8, COLORS.gold);
+      drawFourPointStar(cx + 158, cy - 35, 28, 9, COLORS.green);
+      drawFourPointStar(cx + 140, cy + 75, 18, 6, COLORS.pink);
+
+      ctx.restore();
+    }
+
+    function getWrappedLines(text, maxWidth) {
+      const words = text.split(/\s+/);
+      let line = '';
+      const lines = [];
+      for (let i = 0; i < words.length; i++) {
+        const testLine = line ? line + ' ' + words[i] : words[i];
+        if (ctx.measureText(testLine).width > maxWidth && line) {
+          lines.push(line);
+          line = words[i];
+        } else {
+          line = testLine;
+        }
+      }
+      if (line) lines.push(line);
+      return lines;
+    }
+
+    function drawCard() {
+      const W = canvas.width;
+      const H = canvas.height;
+      const cx = W / 2;
+
+      // 1. Background
+      ctx.fillStyle = COLORS.white;
+      ctx.fillRect(0, 0, W, H);
+
+      // Faint outer cut line (5.5" x 5.5" edge)
+      if (inputs.showCutLine.checked) {
+        ctx.save();
+        ctx.strokeStyle = COLORS.cutLine;
+        ctx.lineWidth = 4;
+        ctx.setLineDash([18, 14]);
+        ctx.strokeRect(4, 4, W - 8, H - 8);
+        ctx.restore();
+      }
+
+      // Inner warm cream quilt patch
+      const pad = 62;
+      ctx.fillStyle = COLORS.cream;
+      ctx.fillRect(pad, pad, W - pad * 2, H - pad * 2);
+
+      // Quilt Corner Triangles
+      drawQuiltCorners();
+
+      // Main Quilt Borders
+      ctx.save();
+      ctx.strokeStyle = COLORS.dark;
+      ctx.lineWidth = 6;
+      ctx.strokeRect(pad, pad, W - pad * 2, H - pad * 2);
+
+      const stitchPad = 92;
+      ctx.strokeStyle = COLORS.gold;
+      ctx.lineWidth = 5;
+      ctx.setLineDash([16, 14]);
+      ctx.strokeRect(stitchPad, stitchPad, W - stitchPad * 2, H - stitchPad * 2);
+      ctx.restore();
+
+      // Subtle side sparkle stars
+      drawFourPointStar(235, 315, 22, 7, COLORS.gold);
+      drawFourPointStar(W - 235, 315, 22, 7, COLORS.gold);
+
+      // 2. Top Illustration
+      const illuType = inputs.illustrationType.value;
+      if (illuType === 'storybook') {
+        drawStorybookWoodland(cx, 310);
+      } else if (illuType === 'wreath') {
+        drawWreath(cx, 310);
+      } else if (illuType === 'snowglobe') {
+        drawSnowGlobe(cx, 325);
+      } else {
+        drawGift(cx, 340);
+      }
+
+      // 3. Main Greeting (Headline)
+      const headlineText = inputs.headline.value.trim() || 'Thank You, Becca!';
+      ctx.save();
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = COLORS.red;
+
+      let titleSize = 102;
+      ctx.font = `italic 600 ${titleSize}px "Fraunces", Georgia, serif`;
+      while (ctx.measureText(headlineText).width > 1220 && titleSize > 54) {
+        titleSize -= 4;
+        ctx.font = `italic 600 ${titleSize}px "Fraunces", Georgia, serif`;
+      }
+      ctx.fillText(headlineText, cx, 575);
+      ctx.restore();
+
+      // 4. Sub-Headline
+      const subText = inputs.subheadline.value.trim();
+      if (subText) {
+        ctx.save();
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = COLORS.green;
+
+        let subSize = 40;
+        ctx.font = `800 ${subSize}px "Nunito", system-ui, sans-serif`;
+        while (ctx.measureText(subText).width > 1240 && subSize > 24) {
+          subSize -= 2;
+          ctx.font = `800 ${subSize}px "Nunito", system-ui, sans-serif`;
+        }
+        ctx.fillText(subText, cx, 668);
+        ctx.restore();
+      }
+
+      // 5. Decorative Divider
+      const divY = 738;
+      ctx.save();
+      ctx.strokeStyle = COLORS.gold;
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(cx - 260, divY);
+      ctx.lineTo(cx - 75, divY);
+      ctx.moveTo(cx + 75, divY);
+      ctx.lineTo(cx + 260, divY);
+      ctx.stroke();
+
+      ctx.fillStyle = COLORS.red;
+      ctx.beginPath();
+      ctx.arc(cx - 40, divY, 8, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = COLORS.green;
+      ctx.beginPath();
+      ctx.arc(cx + 40, divY, 8, 0, Math.PI * 2);
+      ctx.fill();
+
+      drawFourPointStar(cx, divY, 22, 7, COLORS.gold);
+      ctx.restore();
+
+      // 6. Message Area (Printed vs Handwrite Lines)
+      const mode = inputs.noteMode.value;
+      if (mode === 'printed') {
+        const msg = inputs.messageText.value.trim();
+        ctx.save();
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+        ctx.fillStyle = COLORS.muted;
+
+        // Auto-fit message size so longer notes still clear the bottom pill
+        let msgFontSize = 39;
+        let lineHeight = 56;
+        ctx.font = `600 ${msgFontSize}px "Nunito", system-ui, sans-serif`;
+        let lines = getWrappedLines(msg, 1180);
+
+        while (lines.length * lineHeight > 495 && msgFontSize > 28) {
+          msgFontSize -= 2;
+          lineHeight -= 3;
+          ctx.font = `600 ${msgFontSize}px "Nunito", system-ui, sans-serif`;
+          lines = getWrappedLines(msg, 1180);
+        }
+
+        // Vertically center the message block between y=790 and y=1325
+        const blockH = lines.length * lineHeight;
+        const startY = 795 + Math.max(0, (515 - blockH) / 2);
+
+        lines.forEach((l, idx) => {
+          ctx.fillText(l, cx, startY + idx * lineHeight);
+        });
+        ctx.restore();
+      } else {
+        ctx.save();
+        ctx.strokeStyle = '#B8C0BA';
+        ctx.lineWidth = 4;
+        ctx.setLineDash([10, 10]);
+        for (let i = 0; i < 4; i++) {
+          const ly = 875 + i * 105;
+          ctx.beginPath();
+          ctx.moveTo(300, ly);
+          ctx.lineTo(W - 300, ly);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      // 7. Bottom Footer Pill
+      const fromStr = inputs.fromText.value.trim();
+      if (fromStr) {
+        ctx.save();
+        let pillFontSize = 35;
+        ctx.font = `800 ${pillFontSize}px "Nunito", system-ui, sans-serif`;
+        while (ctx.measureText(fromStr).width > 1140 && pillFontSize > 24) {
+          pillFontSize -= 2;
+          ctx.font = `800 ${pillFontSize}px "Nunito", system-ui, sans-serif`;
+        }
+
+        const textW = ctx.measureText(fromStr).width;
+        const pillW = Math.min(Math.max(textW + 110, 480), 1240);
+        const pillH = 82;
+        const px = cx - pillW / 2;
+        const py = 1365;
+
+        ctx.beginPath();
+        ctx.roundRect(px, py, pillW, pillH, 41);
+        ctx.fillStyle = COLORS.green;
+        ctx.fill();
+
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = COLORS.white;
+        ctx.fillText(fromStr, cx, py + pillH / 2 + 2);
+        ctx.restore();
+      }
+    }
+
+    inputs.noteMode.addEventListener('change', () => {
+      inputs.messageField.style.display =
+        inputs.noteMode.value === 'printed' ? 'block' : 'none';
+      drawCard();
+    });
+
+    Object.values(inputs).forEach((el) => {
+      if (el !== inputs.messageField) {
+        el.addEventListener('input', drawCard);
+        el.addEventListener('change', drawCard);
+      }
+    });
+
+    document.getElementById('downloadBtn').addEventListener('click', () => {
+      canvas.toBlob((blob) => {
+        if (!blob) return;
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.download = 'becca-school-staff-quilt-square.png';
+        link.href = url;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+      }, 'image/png');
+    });
+
+    document.getElementById('printBtn').addEventListener('click', () => {
+      window.print();
+    });
+
+    drawCard();
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(drawCard);
+    }
+  </script>
+</body>
+</html>
